@@ -1,0 +1,27 @@
+[project]
+name = "html-test-project"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "GuyMonagan",email = "werevalkury@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+flake8 = "^7.3.0"
+black = "^25.1.0"
+isort = "^6.0.1"
+mypy = "^1.18.1"
+pytest = "^8.4.2"
+
