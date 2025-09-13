@@ -1,7 +1,8 @@
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
+
 
 class SimpleHandler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -22,14 +23,22 @@ class SimpleHandler(BaseHTTPRequestHandler):
             self.send_error(404, "File Not Found")
 
     def do_POST(self):
-        length = int(self.headers["Content-Length"])
-        data = self.rfile.read(length).decode("utf-8")
-        print("POST data:", data)  # выводим данные формы
+        length = int(self.headers.get("Content-Length", 0))
+        data = self.rfile.read(length).decode("utf-8") if length > 0 else ""
+        print("POST data:", data)
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"OK")
 
+
+# 👇 теперь сервер доступен при импорте (для тестов)
+server = HTTPServer(("localhost", 8000), SimpleHandler)
+
+
 if __name__ == "__main__":
-    server = HTTPServer(("localhost", 8000), SimpleHandler)
     print("Server running on http://localhost:8000")
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nServer stopped.")
+        server.server_close()
